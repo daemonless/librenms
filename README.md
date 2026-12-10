@@ -18,20 +18,21 @@ LibreNMS is an autodiscovering PHP/MySQL/SNMP based network monitoring which inc
 | **Source** | [https://www.librenms.org](https://www.librenms.org) |
 | **Website** | [https://www.librenms.org](https://www.librenms.org) |
 
-## Version Tags
-| Tag | Description | Best For |
-| :--- | :--- | :--- |
-| `latest` / `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
-| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
+**Networking:** both services ship on `network_mode: host`, and LibreNMS
+reaches MariaDB at `127.0.0.1`. MariaDB then listens on the host's port 3306,
+so set strong passwords. Installed through fjord onto a network, the
+database moves to the stack's own private network instead and is found by
+name (`DB_HOST`).
 
-## Parts
+## First login
 
-| Service | Image | Role | |
-|---|---|---|---|
-| **librenms** | `ghcr.io/daemonless/librenms:latest` |  | [docs](https://github.com/daemonless/librenms) |
-| **librenms-mariadb** | `ghcr.io/daemonless/mariadb:latest` |  | [docs](https://github.com/daemonless/mariadb) |
+Set `ADMIN_USER` and `ADMIN_PASSWORD` and the admin account is created on
+first start, with the password exactly as given. LibreNMS's own rules for
+passwords (at least 8 characters, none from a known data leak) apply to
+passwords changed later in its UI, not to this one.
 
 ## Prerequisites
+
 Before deploying, ensure your host environment is ready. See the [Quick Start Guide](https://daemonless.io/guides/quick-start) for host setup instructions.
 
 ## Deployment
@@ -117,7 +118,22 @@ services:
 ```
 
 Then run `podman-compose up -d`.
+
+### Fjord
+
+Install and manage **LibreNMS** on FreeBSD with [fjord](https://fjord.daemonless.io):
+
+```bash
+fjord install librenms
+```
 Open `http://<server>:8080` from another machine (the server's own browser can't use a published port).
+
+## Parts
+
+| Service | Image | Role | |
+|---|---|---|---|
+| **librenms** | `ghcr.io/daemonless/librenms:latest` |  | [docs](https://github.com/daemonless/librenms) |
+| **librenms-mariadb** | `ghcr.io/daemonless/mariadb:latest` |  | [docs](https://github.com/daemonless/mariadb) |
 
 ## Parameters
 
@@ -152,19 +168,11 @@ Open `http://<server>:8080` from another machine (the server's own browser can't
 |------|----------|-------------|
 | `8080` | TCP | Web UI |
 
-**Networking:** both services ship on `network_mode: host`, and LibreNMS
-reaches MariaDB at `127.0.0.1`. MariaDB then listens on the host's port 3306,
-so set strong passwords. Installed through fjord onto a network, the
-database moves to the stack's own private network instead and is found by
-name (`DB_HOST`).
-
-## First login
-
-Set `ADMIN_USER` and `ADMIN_PASSWORD` and the admin account is created on
-first start, with the password exactly as given. LibreNMS's own rules for
-passwords (at least 8 characters, none from a known data leak) apply to
-passwords changed later in its UI, not to this one.
-
+## Version Tags
+| Tag | Description | Best For |
+| :--- | :--- | :--- |
+| `latest` / `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
+| `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
 **Architectures:** amd64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)

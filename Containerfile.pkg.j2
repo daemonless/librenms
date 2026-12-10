@@ -40,7 +40,11 @@ LABEL org.opencontainers.image.title="{{ title }}" \
 # Install librenms + php-fpm
 # The librenms port installs to /usr/local/www/librenms
 # storage/ is a symlink to /var/db/librenms/storage (we mount /config there)
-RUN pkg update && \
+# Disable pkg-slim before install: the librenms package hardlinks
+# /usr/local/www/librenms/doc/* to /usr/local/share/doc/librenms/*, which fails
+# extraction when 10-docs.conf skips /usr/local/share/doc/*.
+RUN pkg-slim disable && \
+    pkg update && \
     pkg install -y ${PACKAGES} && \
     mkdir -p /app && \
     pkg query '%v' ${PKG_NAME} > /app/version && \

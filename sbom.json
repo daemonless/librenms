@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-10T10:41:50Z",
+  "generated": "2026-12-14T14:16:22Z",
   "image": "librenms",
   "tags": {
     "pkg": {
       "app_version": "26.9.1.1_1,1",
       "arch": "amd64",
-      "generated": "2026-12-10T10:39:47Z",
+      "generated": "2026-12-14T14:14:26Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -70,7 +70,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-kerberos-lib",
-            "version": "15.1"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -196,7 +196,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-runtime",
-            "version": "15.1p7"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -217,7 +217,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-utilities",
-            "version": "15.1p4"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -288,7 +288,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -414,7 +414,7 @@
               "EPL"
             ],
             "name": "graphviz",
-            "version": "16.1.0_4"
+            "version": "16.1.0_5"
           },
           {
             "licenses": [
@@ -465,7 +465,7 @@
               "MIT"
             ],
             "name": "jq",
-            "version": "1.8.2"
+            "version": "1.8.2_1"
           },
           {
             "licenses": [
@@ -605,7 +605,7 @@
               "MIT"
             ],
             "name": "libfontenc",
-            "version": "1.1.9"
+            "version": "1.1.10"
           },
           {
             "licenses": [
@@ -813,7 +813,7 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.7,3"
+            "version": "1.30.9_1,3"
           },
           {
             "licenses": [
@@ -827,7 +827,7 @@
               "BSD2CLAUSE"
             ],
             "name": "oniguruma",
-            "version": "6.9.10"
+            "version": "6.9.10_1"
           },
           {
             "licenses": [
@@ -855,7 +855,7 @@
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49"
+            "version": "10.49_1"
           },
           {
             "licenses": [
@@ -1237,7 +1237,7 @@
     "pkg-latest": {
       "app_version": "26.11.0_1,1",
       "arch": "amd64",
-      "generated": "2026-12-10T10:38:04Z",
+      "generated": "2026-12-14T14:14:15Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1302,7 +1302,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-kerberos-lib",
-            "version": "15.1"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -1428,7 +1428,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-runtime",
-            "version": "15.1p7"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -1449,7 +1449,7 @@
               "BSD2CLAUSE"
             ],
             "name": "FreeBSD-utilities",
-            "version": "15.1p4"
+            "version": "15.1p8"
           },
           {
             "licenses": [
@@ -1646,7 +1646,7 @@
               "EPL"
             ],
             "name": "graphviz",
-            "version": "16.1.2_1"
+            "version": "16.1.3"
           },
           {
             "licenses": [
@@ -1697,7 +1697,7 @@
               "MIT"
             ],
             "name": "jq",
-            "version": "1.8.2"
+            "version": "1.8.2_1"
           },
           {
             "licenses": [
@@ -2045,7 +2045,7 @@
               "BSD2CLAUSE"
             ],
             "name": "nginx",
-            "version": "1.30.7_2,3"
+            "version": "1.30.8_6,3"
           },
           {
             "licenses": [
@@ -2059,7 +2059,7 @@
               "BSD2CLAUSE"
             ],
             "name": "oniguruma",
-            "version": "6.9.10"
+            "version": "6.9.10_1"
           },
           {
             "licenses": [
@@ -2080,14 +2080,14 @@
               "LGPL21+"
             ],
             "name": "pango",
-            "version": "1.58.2_1"
+            "version": "1.59.0"
           },
           {
             "licenses": [
               "BSD3CLAUSE"
             ],
             "name": "pcre2",
-            "version": "10.49"
+            "version": "10.49_1"
           },
           {
             "licenses": [
@@ -2399,7 +2399,7 @@
               "GPLv2"
             ],
             "name": "zstd",
-            "version": "1.6.0"
+            "version": "1.6.0_1"
           }
         ],
         "go": [],

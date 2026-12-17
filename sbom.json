@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14T14:16:22Z",
+  "generated": "2026-12-17T23:02:02Z",
   "image": "librenms",
   "tags": {
     "pkg": {
@@ -1235,9 +1235,9 @@
       }
     },
     "pkg-latest": {
-      "app_version": "26.11.0_1,1",
+      "app_version": "26.12.0,1",
       "arch": "amd64",
-      "generated": "2026-12-14T14:14:15Z",
+      "generated": "2026-12-17T23:00:13Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1520,7 +1520,7 @@
               "MIT"
             ],
             "name": "curl",
-            "version": "8.23.0_1"
+            "version": "8.24.0"
           },
           {
             "licenses": [
@@ -1711,7 +1711,7 @@
               "APACHE20"
             ],
             "name": "lerc",
-            "version": "4.3.0"
+            "version": "4.3.1"
           },
           {
             "licenses": [
@@ -1823,7 +1823,7 @@
               "MIT"
             ],
             "name": "libffi",
-            "version": "3.8.2"
+            "version": "3.8.3"
           },
           {
             "licenses": [
@@ -1901,14 +1901,14 @@
               "GPLv3"
             ],
             "name": "librenms",
-            "version": "26.11.0_1,1"
+            "version": "26.12.0,1"
           },
           {
             "licenses": [
               "BSD3CLAUSE"
             ],
             "name": "libslirp",
-            "version": "4.9.7_1"
+            "version": "4.9.8"
           },
           {
             "licenses": [
@@ -2320,7 +2320,7 @@
               "APACHE20"
             ],
             "name": "py312-packaging",
-            "version": "26.3"
+            "version": "26.4"
           },
           {
             "licenses": [
@@ -2406,19 +2406,9 @@
         "java": [],
         "node": [
           {
-            "name": "laravel-restify-docs",
-            "purl": "",
-            "version": "1.0.0"
-          },
-          {
-            "name": "laravel-restify-docs-v3",
-            "purl": "",
-            "version": "1.0.0"
-          },
-          {
             "name": "ziggy-js",
             "purl": "",
-            "version": "2.6.5"
+            "version": "2.7.0"
           }
         ],
         "php": [],
@@ -2436,7 +2426,7 @@
           {
             "name": "packaging",
             "purl": "",
-            "version": "26.3"
+            "version": "26.4"
           },
           {
             "name": "psutil",
@@ -2463,12 +2453,12 @@
         "freebsd": 164,
         "go": 0,
         "java": 0,
-        "node": 3,
+        "node": 1,
         "php": 0,
         "python": 6,
         "ruby": 0,
         "rust": 0,
-        "total": 173
+        "total": 171
       }
     }
   }

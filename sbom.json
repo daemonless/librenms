@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-17T23:02:02Z",
+  "generated": "2026-12-18T15:36:12Z",
   "image": "librenms",
   "tags": {
     "pkg": {
@@ -1235,9 +1235,9 @@
       }
     },
     "pkg-latest": {
-      "app_version": "26.12.0,1",
+      "app_version": "26.12.1,1",
       "arch": "amd64",
-      "generated": "2026-12-17T23:00:13Z",
+      "generated": "2026-12-18T15:34:37Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1901,7 +1901,7 @@
               "GPLv3"
             ],
             "name": "librenms",
-            "version": "26.12.0,1"
+            "version": "26.12.1,1"
           },
           {
             "licenses": [

@@ -26,6 +26,28 @@ x-daemonless:
   hostnames:
     librenms-mariadb: DB_HOST
 
+  # MariaDB sidecar for the AppJail director bundle; host networking so
+  # LibreNMS reaches it on 127.0.0.1, as under podman. Root gets DB_PASSWORD,
+  # the compose default (director's !ENV has no fallback syntax).
+  appjail:
+    director:
+      options:
+        - alias:
+        - ip4_inherit:
+    depends_on:
+      - name: librenms-mariadb
+        image: ghcr.io/daemonless/mariadb:latest
+        env:
+          PUID: "1000"
+          PGID: "1000"
+          TZ: "!ENV '${TZ}'"
+          MYSQL_ROOT_PASSWORD: "!ENV '${DB_PASSWORD}'"
+          MYSQL_DATABASE: librenms
+          MYSQL_USER: librenms
+          MYSQL_PASSWORD: "!ENV '${DB_PASSWORD}'"
+        volumes:
+          db_data: /config
+
   notes: |
     **Networking:** both services ship on `network_mode: host`, and LibreNMS
     reaches MariaDB at `127.0.0.1`. MariaDB then listens on the host's port 3306,
@@ -57,7 +79,9 @@ x-daemonless:
         level: advanced
       ADMIN_USER: "LibreNMS admin account, created on first start"
       ADMIN_PASSWORD: "Password for that admin account, used as given (LibreNMS's own rules apply to passwords changed later in its UI)"
-      APP_URL: "Address you open LibreNMS at, e.g. http://192.168.1.10:8080 (used in links it sends)"
+      APP_URL:
+        desc: "Address you open LibreNMS at, e.g. http://192.168.1.10:8080 (used in links it sends)"
+        public_url: true
       CONFIG_LOCATION: "Host folder for LibreNMS data: settings, RRD files, logs"
       DB_DATA_LOCATION: "Host folder for the MariaDB data"
     volumes:

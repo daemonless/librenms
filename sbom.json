@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-21T09:17:42Z",
+  "generated": "2026-12-24T17:23:31Z",
   "image": "librenms",
   "tags": {
-    "pkg": {
+    "pkg-amd64": {
       "app_version": "26.9.1.1_1,1",
       "arch": "amd64",
-      "generated": "2026-12-14T14:14:26Z",
+      "generated": "2026-12-24T17:21:28Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -870,175 +870,175 @@
               "PHP301"
             ],
             "name": "php85",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-ctype",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-curl",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-dom",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-fileinfo",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-filter",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-gd",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-iconv",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-ldap",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-mbstring",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-mysqli",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-pdo",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-pdo_mysql",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-phar",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-posix",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-readline",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-session",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-simplexml",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-snmp",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-sockets",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-tokenizer",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-xml",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-xmlwriter",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-zip",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
               "PHP301"
             ],
             "name": "php85-zlib",
-            "version": "8.5.13_1"
+            "version": "8.5.14"
           },
           {
             "licenses": [
@@ -1127,7 +1127,7 @@
               "GPLv2"
             ],
             "name": "rrdtool",
-            "version": "1.11.0_1"
+            "version": "1.11.0_2"
           },
           {
             "licenses": [
@@ -1234,10 +1234,10 @@
         "total": 172
       }
     },
-    "pkg-latest": {
+    "pkg-latest-amd64": {
       "app_version": "26.12.2,1",
       "arch": "amd64",
-      "generated": "2026-12-21T09:16:11Z",
+      "generated": "2026-12-24T17:20:12Z",
       "packages": {
         "dotnet": [],
         "freebsd": [
@@ -1887,7 +1887,7 @@
               "BSD3CLAUSE"
             ],
             "name": "libpcap",
-            "version": "1.11.0_1"
+            "version": "1.11.1"
           },
           {
             "licenses": [
@@ -2016,7 +2016,7 @@
               "GPLv2"
             ],
             "name": "mtr-nox11",
-            "version": "0.96"
+            "version": "0.97"
           },
           {
             "licenses": [

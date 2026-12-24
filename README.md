@@ -119,6 +119,102 @@ services:
 
 Then run `podman-compose up -d`.
 
+### AppJail Director
+**.env**:
+
+```
+# .env
+
+DIRECTOR_PROJECT=librenms
+PUID=1000
+PGID=1000
+TZ=UTC
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=librenms
+DB_USERNAME=librenms
+DB_PASSWORD=<DB_PASSWORD>
+ADMIN_USER=admin
+ADMIN_PASSWORD=<ADMIN_PASSWORD>
+APP_URL=
+CONFIG_LOCATION=/containers/librenms/config
+DB_DATA_LOCATION=/containers/librenms/mariadb
+```
+
+**appjail-director.yml**:
+
+```yaml
+# appjail-director.yml
+
+options:
+  - alias:
+  - ip4_inherit:
+services:
+  librenms:
+    name: librenms
+    options:
+      - container: 'args:--pull'
+    oci:
+      user: root
+      environment:
+        - PUID: !ENV '${PUID}'
+        - PGID: !ENV '${PGID}'
+        - TZ: !ENV '${TZ}'
+        - DB_HOST: !ENV '${DB_HOST}'
+        - DB_PORT: !ENV '${DB_PORT}'
+        - DB_DATABASE: !ENV '${DB_DATABASE}'
+        - DB_USERNAME: !ENV '${DB_USERNAME}'
+        - DB_PASSWORD: !ENV '${DB_PASSWORD}'
+        - ADMIN_USER: !ENV '${ADMIN_USER}'
+        - ADMIN_PASSWORD: !ENV '${ADMIN_PASSWORD}'
+        - APP_URL: !ENV '${APP_URL}'
+        - CONFIG_LOCATION: !ENV '${CONFIG_LOCATION}'
+        - DB_DATA_LOCATION: !ENV '${DB_DATA_LOCATION}'
+    volumes:
+      - librenms: /config
+  librenms-mariadb:
+    name: librenms_mariadb
+    options:
+      - from: ghcr.io/daemonless/mariadb:latest
+      - template: !ENV '${PWD}/template.conf'
+    oci:
+      environment:
+        - PUID: "1000"
+        - PGID: "1000"
+        - TZ: !ENV '${TZ}'
+        - MYSQL_ROOT_PASSWORD: !ENV '${DB_PASSWORD}'
+        - MYSQL_DATABASE: "librenms"
+        - MYSQL_USER: "librenms"
+        - MYSQL_PASSWORD: !ENV '${DB_PASSWORD}'
+    volumes:
+      - db_data: /config
+volumes:
+  librenms:
+    device: '/containers/librenms'
+  db_data:
+    device: !ENV '${DB_DATA_LOCATION}'
+```
+
+**Makejail**:
+
+```
+# Makejail
+
+ARG tag=pkg
+
+OPTION container=boot
+OPTION overwrite=force
+OPTION from=ghcr.io/daemonless/librenms:${tag}
+```
+
+Save the files above, then run `appjail-director up`.
+
+
+> [!WARNING]
+> Exposing ports in AppJail means that your service can be reached from remote hosts. If that is not your intention, do not expose the ports and communicate with the service using the jail's IPv4 address or hostname assigned by the virtual network.
+>
+> To avoid exposing ports, just remove the `expose` option in your `appjail-director.yml` or from your command-line arguments.
+
 ### Fjord
 
 Install and manage **LibreNMS** on FreeBSD with [fjord](https://fjord.daemonless.io):
@@ -174,7 +270,7 @@ Open `http://<server>:8080` from another machine (the server's own browser can't
 | `latest` / `pkg` | **FreeBSD Quarterly**. Uses stable, tested packages. | Production stability. |
 | `pkg-latest` | **FreeBSD Latest**. Rolling package updates. | Staying current. |
 
-**Architectures:** amd64
+**Architectures:** amd64, aarch64
 **User:** `bsd` (UID/GID via PUID/PGID, defaults to 1000:1000)
 **Base:** FreeBSD 15.1
 

@@ -11,6 +11,9 @@ x-daemonless:
   user: "bsd"
   mlock: false
   community: "Discord:https://discord.gg/Kb9tkhecZT"
+  login:
+    user: "${ADMIN_USER:-admin}"
+    password: "${ADMIN_PASSWORD}"
 
   # Which service goes where when this stack is put on a network. LibreNMS is
   # the one people open; its database is not, and putting it on the LAN
